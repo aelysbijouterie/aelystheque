@@ -69,7 +69,7 @@
   .wd-clock .face { fill: rgba(255,255,255,.62); stroke: rgba(255,255,255,.95); stroke-width: 1; }
   .wd-clock .tick { stroke: rgba(47,37,25,.45); stroke-width: 1; stroke-linecap: round; }
   .wd-clock .tick.big { stroke: rgba(47,37,25,.8); stroke-width: 1.6; }
-  .wd-clock .hand { transform-origin: 32px 32px; transition: transform .35s cubic-bezier(.4,2.2,.6,1); }
+  .wd-clock .hand { transform-origin: 32px 32px; will-change: transform; }
   .wd-clock .h, .wd-clock .m { stroke: #2f2519; stroke-linecap: round; }
   .wd-clock .s { stroke: #A87B27; stroke-width: 1.2; stroke-linecap: round; }
   .wd-day { font-size: .64rem; letter-spacing: .9px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
@@ -400,21 +400,132 @@
     .tool { max-width: 100px; }
     .tool-icon { width: 80px; height: 80px; border-radius: 23px; }
   }
+
+  /* ── Bouton « Mots de passe » : effet métal doré ─────────────── */
+  #credBtn.metalbtn { padding: 13px 24px 13px 18px; gap: 10px; font-size: .96rem; font-weight: 700; letter-spacing: .2px; color: #3a2706;
+    overflow: hidden; border: 1px solid rgba(255,255,255,.9);
+    background: linear-gradient(180deg, #fff7dc 0%, #f4d58f 20%, #cc9a32 50%, #b88420 62%, #ecc873 82%, #fff1c6 100%);
+    text-shadow: 0 1px 0 rgba(255,255,255,.75);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,80,10,.35), 0 0 0 1px rgba(168,123,39,.55),
+      0 8px 22px rgba(168,123,39,.45), 0 0 28px rgba(244,205,115,.6);
+    animation: metalglow 3.2s ease-in-out infinite; }
+  #credBtn.metalbtn svg { width: 19px; height: 19px; stroke: #4d3204; stroke-width: 2.2; }
+  #credBtn.metalbtn::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 38%; left: 0; transform: translateX(-160%) skewX(-22deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent); animation: metalshine 3.6s ease-in-out infinite; pointer-events: none; }
+  #credBtn.metalbtn:hover { transform: translateY(-2px) scale(1.03); }
+  @keyframes metalshine { 0%, 45% { transform: translateX(-160%) skewX(-22deg); } 80%, 100% { transform: translateX(420%) skewX(-22deg); } }
+  @keyframes metalglow { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,80,10,.35), 0 0 0 1px rgba(168,123,39,.55), 0 8px 22px rgba(168,123,39,.4), 0 0 18px rgba(244,205,115,.45); }
+    50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,80,10,.35), 0 0 0 1px rgba(168,123,39,.6), 0 10px 26px rgba(168,123,39,.55), 0 0 38px rgba(255,220,130,.85); } }
+  @media (max-width: 760px) { .topbtns { top: 16px; right: 16px; } #credBtn.metalbtn { padding: 11px 18px 11px 14px; font-size: .88rem; } }
+
+  /* ── Barre du bas : tutos + fonds d'écran ────────────────────── */
+  .dock { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 8; display: flex; gap: 10px; align-items: center; }
+  @media (max-width: 760px) { .dock { left: auto; right: 14px; bottom: 20px; transform: none; } .dock .libbtn { padding: 9px 12px; } }
+
+  /* ── Fonds d'écran animés ────────────────────────────────────── */
+  @keyframes drift {
+    0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+    50%  { background-position: 100% 50%, 0% 60%, 0% 0%, 0 0; }
+    100% { background-position: 50% 100%, 30% 100%, 100% 30%, 0 0; }
+  }
+  .wallpaper[class*="m-"] { background-size: 170% 170%, 160% 160%, 180% 180%, 100% 100%; animation: drift 26s ease-in-out infinite alternate; }
+  .wallpaper.m-aurore { background-image: radial-gradient(60% 50% at 20% 30%, rgba(110,255,200,.8), transparent 70%), radial-gradient(55% 45% at 80% 20%, rgba(160,110,255,.75), transparent 70%), radial-gradient(60% 50% at 60% 90%, rgba(60,170,255,.65), transparent 70%), linear-gradient(160deg, #07122a, #0e2a4a); }
+  .wallpaper.m-lave { background-image: radial-gradient(55% 50% at 25% 35%, rgba(255,150,60,.85), transparent 70%), radial-gradient(55% 45% at 78% 25%, rgba(255,70,120,.75), transparent 70%), radial-gradient(60% 50% at 55% 90%, rgba(255,205,90,.7), transparent 70%), linear-gradient(160deg, #2a0c14, #5a1a22); }
+  .wallpaper.m-ocean { background-image: radial-gradient(55% 50% at 25% 30%, rgba(255,255,255,.85), transparent 70%), radial-gradient(55% 45% at 80% 30%, rgba(90,210,220,.8), transparent 70%), radial-gradient(60% 50% at 50% 95%, rgba(60,120,210,.7), transparent 70%), linear-gradient(160deg, #bfe9ee, #6db6d4); }
+  .wallpaper.m-champagne { background-image: radial-gradient(55% 50% at 22% 30%, rgba(255,246,222,.95), transparent 70%), radial-gradient(55% 45% at 80% 25%, rgba(240,190,110,.75), transparent 70%), radial-gradient(60% 50% at 55% 92%, rgba(236,170,160,.6), transparent 70%), linear-gradient(160deg, #e3d6bd, #c9b48e); }
+  .wallpaper.m-nuit { background-image: radial-gradient(55% 50% at 25% 30%, rgba(190,110,255,.8), transparent 70%), radial-gradient(55% 45% at 80% 30%, rgba(255,110,190,.65), transparent 70%), radial-gradient(60% 50% at 50% 95%, rgba(70,110,255,.65), transparent 70%), linear-gradient(160deg, #0c0a24, #261446); }
+  @media (prefers-reduced-motion: reduce) { .wallpaper[class*="m-"], #credBtn.metalbtn, #credBtn.metalbtn::after { animation: none; } }
+
+  /* Fond sombre : les textes posés directement sur le fond passent en clair */
+  body.dark header .wordmark, body.dark .tool-name, body.dark .empty { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
+  body.dark header p, body.dark .tool-desc { color: rgba(255,255,255,.82); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  body.dark .dock .libbtn, body.dark footer, body.dark .widget, body.dark #search { background-color: rgba(255,255,255,.62); }
+
+  /* ── Galerie de fonds d'écran ────────────────────────────────── */
+  .wphead { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 4px; }
+  .wpreset { all: unset; cursor: pointer; font: 500 .76rem -apple-system, 'Segoe UI', sans-serif; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.6); border: 1px solid var(--glass-edge); }
+  .wpreset:focus-visible, .wpsw:focus-visible { outline: 2px solid rgba(47,37,25,.55); outline-offset: 2px; }
+  .wpgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+  .wpsw { all: unset; box-sizing: border-box; cursor: pointer; position: relative; aspect-ratio: 16 / 11; border-radius: 16px; overflow: hidden;
+    border: 2px solid rgba(255,255,255,.85); box-shadow: 0 4px 14px rgba(var(--shadow),.2); transition: transform .15s ease; }
+  .wpsw:hover { transform: translateY(-2px) scale(1.03); }
+  .wpsw.on { border-color: #A87B27; box-shadow: 0 0 0 3px rgba(168,123,39,.35), 0 4px 14px rgba(var(--shadow),.25); }
+  .wpsw.on::after { content: "✓"; position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    font-size: .72rem; font-weight: 700; color: #fff; background: linear-gradient(180deg, #EBC06A, #A87B27); }
+  .wpsw .wpn { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; font: 500 .66rem -apple-system, 'Segoe UI', sans-serif; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6);
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.45)); }
+  .wpmas { columns: 2; column-gap: 12px; }
+  @media (min-width: 560px) { .wpmas { columns: 3; } }
+  .wpmas .wpsw { display: block; width: 100%; aspect-ratio: auto; margin: 0 0 12px; break-inside: avoid; border-radius: 18px; }
+  .wpmas .wpsw img { display: block; width: 100%; height: auto; }
+  .wptool { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; font-size: .8rem; color: var(--ink-soft); }
+  .wptool input[type=color] { width: 44px; height: 34px; padding: 0; border: 1px solid var(--glass-edge); border-radius: 10px; background: none; cursor: pointer; }
+  .wpfile { cursor: pointer; padding: 10px 18px; border-radius: 999px; color: #fff; font: 600 .82rem -apple-system, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #EBC06A, #A87B27); border: 0; }
+  .wpnote { margin: 14px 0 0; font-size: .74rem; color: var(--ink-soft); line-height: 1.45; }
+
+  /* ── Fenêtre « installer l'application » ─────────────────────── */
+  .ipback { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(30,22,12,.34);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: ipfade .3s ease; }
+  .ipop { width: min(460px, 100%); padding: 28px 28px 22px; border-radius: 28px; background: rgba(255,255,255,.78); text-align: center; animation: ippop .45s cubic-bezier(.2,.9,.3,1.2); }
+  .ipop .ipico { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 12px; display: block; box-shadow: 0 8px 22px rgba(var(--shadow),.3); }
+  .ipop .iptag { display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: #fff; padding: 3px 11px; border-radius: 99px; background: linear-gradient(180deg, #EBC06A, #A87B27); }
+  .ipop h2 { margin: 10px 0 8px; font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+  .ipop p { margin: 0 0 12px; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
+  .ipop ol { text-align: left; margin: 0 0 16px; padding: 12px 14px 12px 32px; border-radius: 14px; background: rgba(255,255,255,.65); font-size: .8rem; line-height: 1.5; color: var(--ink); }
+  .ipop ol li + li { margin-top: 4px; }
+  .ipbtns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .ipbtns button { cursor: pointer; font: 600 .86rem -apple-system, 'Segoe UI', sans-serif; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--glass-edge); background: rgba(255,255,255,.7); color: var(--ink); }
+  .ipbtns button.go { color: #3a2706; border-color: rgba(255,255,255,.9); background: linear-gradient(180deg, #fff7dc, #f4d58f 25%, #cc9a32 55%, #ecc873 85%, #fff1c6); box-shadow: 0 6px 18px rgba(168,123,39,.4); }
+  .ipnever { all: unset; cursor: pointer; display: inline-block; margin-top: 12px; font-size: .72rem; color: var(--ink-soft); text-decoration: underline; }
+  .ipbtns button:focus-visible, .ipnever:focus-visible { outline: 2px solid rgba(47,37,25,.55); outline-offset: 2px; }
+  @keyframes ipfade { from { opacity: 0; } }
+  @keyframes ippop { from { opacity: 0; transform: translateY(18px) scale(.94); } }
 </style>
 </head>
 <body>
 
 <div class="wallpaper" id="wall" aria-hidden="true"></div>
+<script>
+// Applique tout de suite le fond d'écran choisi (avant l'affichage, pour éviter un clignotement)
+(function () {
+  var W = document.getElementById('wall'), CSS_OK = /^[#a-z0-9(),.%\s-]+$/i;
+  window.applyWall = function (s) {
+    W.className = 'wallpaper'; W.style.backgroundImage = ''; W.style.backgroundColor = '';
+    document.body.classList.remove('dark');
+    if (!s || !s.t || s.t === 'default') return;
+    try {
+      if (s.t === 'color' && CSS_OK.test(s.css)) { W.style.backgroundImage = 'none'; W.style.backgroundColor = s.css; }
+      else if (s.t === 'grad' && CSS_OK.test(s.css)) W.style.backgroundImage = s.css;
+      else if (s.t === 'motion' && /^m-[a-z]+$/.test(s.css)) W.classList.add(s.css);
+      else if (s.t === 'photo' && /^wp\/[a-z0-9-]+\.jpg$/.test(s.css)) W.style.backgroundImage = 'url("' + s.css + '")';
+      else if (s.t === 'own') {
+        var d = localStorage.getItem('aelytheque.wallimg.v1');
+        if (d && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)) W.style.backgroundImage = 'url("' + d + '")'; else return;
+      } else return;
+      if (s.dk) document.body.classList.add('dark');
+    } catch (e) {}
+  };
+  try { window.applyWall(JSON.parse(localStorage.getItem('aelytheque.wall.v1'))); } catch (e) {}
+})();
+</script>
 <div class="flash" id="flash" aria-hidden="true"></div>
 
 <div class="topbtns">
-  <button class="libbtn glass" id="credBtn" type="button" aria-expanded="false" aria-controls="cred">
+  <button class="libbtn glass metalbtn" id="credBtn" type="button" aria-expanded="false" aria-controls="cred">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3m-3 3 3 3m-6-0 2 2"/></svg>
-    Accès<span class="cdot" aria-hidden="true"></span>
+    Mots de passe<span class="cdot" aria-hidden="true"></span>
   </button>
+</div>
+
+<div class="dock">
   <button class="libbtn glass" id="libBtn" type="button" aria-expanded="false" aria-controls="lib" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg>
     Tutos <span class="libcount" id="libCount">0</span>
+  </button>
+  <button class="libbtn glass" id="wpBtn" type="button" aria-expanded="false" aria-controls="wp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+    Fonds d’écran
   </button>
 </div>
 
@@ -470,6 +581,32 @@
 
 <div class="ctx glass" id="ctx" role="menu" hidden></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="libback" id="wpBack"></div>
+<aside class="lib glass" id="wp" aria-label="Fonds d’écran" aria-hidden="true" inert>
+  <div class="libhead">
+    <div><h2>Fonds d’écran</h2><p>Choisissez l’ambiance de votre Aélysthèque. Le choix reste sur cet ordinateur.</p></div>
+    <button class="libclose" id="wpClose" type="button" aria-label="Fermer">×</button>
+  </div>
+  <div class="wphead"><button class="wpreset" id="wpReset" type="button">↺ Fond d’origine</button></div>
+  <div class="chips" id="wpChips" role="tablist"></div>
+  <div id="wpBody"></div>
+</aside>
+
+<div class="ipback" id="ipBack" hidden>
+  <div class="ipop glass" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
+    <img class="ipico" src="icon-192.png" alt="" width="64" height="64" />
+    <span class="iptag">Mise à jour</span>
+    <h2 id="ipTitle">L’Aélysthèque devient une application</h2>
+    <p>Une mise à jour est à effectuer sur votre PC : installez l’Aélysthèque pour l’ouvrir dans sa propre fenêtre, sans barre de navigateur, avec un <b>raccourci sur le Bureau</b>.</p>
+    <ol>
+      <li>Cliquez sur <b>Installer maintenant</b> (ou, dans Chrome : ⋮ → Enregistrer et partager → Installer Aélysthèque ; dans Edge : ⋯ → Applications → Installer ce site).</li>
+      <li>Si la case est proposée, cochez <b>« Créer un raccourci sur le Bureau »</b>.</li>
+      <li>Ouvrez ensuite l’Aélysthèque depuis l’icône du Bureau.</li>
+    </ol>
+    <div class="ipbtns"><button class="go" id="ipGo" type="button">Installer maintenant</button><button id="ipLater" type="button">Plus tard</button></div>
+    <button class="ipnever" id="ipNever" type="button">Ne plus afficher ce message</button>
+  </div>
+</div>
 <div class="libback" id="libBack"></div>
 <aside class="lib glass" id="lib" aria-label="Bibliothèque de tutos" aria-hidden="true" inert>
   <div class="libhead">
@@ -755,11 +892,17 @@
     }
     $('ticks').innerHTML = h;
   }
+  // Aiguilles : une image par rafraîchissement d'écran, trotteuse qui glisse sans à-coup
+  const hH = $('hH'), hM = $('hM'), hS = $('hS');
+  function drawHands() {
+    const n = nowMs(), local = (n - new Date(n).getTimezoneOffset() * 6e4) % 864e5;
+    hH.style.transform = `rotate(${(local % 432e5) / 432e5 * 360}deg)`;
+    hM.style.transform = `rotate(${(local % 36e5) / 36e5 * 360}deg)`;
+    hS.style.transform = `rotate(${(local % 6e4) / 6e4 * 360}deg)`;
+  }
+  function hands() { drawHands(); requestAnimationFrame(hands); }   // le tick d'une seconde sert de filet de sécurité
   function updateWidget(n) {
-    const d = new Date(n), local = n - d.getTimezoneOffset() * 6e4;
-    $('hH').style.transform = `rotate(${local / 36e5 * 30}deg)`;
-    $('hM').style.transform = `rotate(${local / 6e4 * 6}deg)`;
-    $('hS').style.transform = `rotate(${Math.floor(local / 1000) * 6}deg)`;
+    const d = new Date(n);
     $('wdDay').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long' });
     $('wdDate').textContent = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     $('wdTime').textContent = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -777,7 +920,7 @@
       el.classList.toggle('final', left > 0 && left <= 10000);   // dernières 10 s : ça pulse
       if (left <= 0) expired = true;
     });
-    updateWidget(n);
+    updateWidget(n); drawHands();
     // L'heure est passée : on redemande la liste au serveur (c'est lui qui décide).
     if (expired && !reloading) {
       reloading = true;
@@ -1155,12 +1298,143 @@
     addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   }
 
+  // ── Galerie de fonds d'écran (choix gardé sur cet ordinateur) ───
+  const WALL_KEY = 'aelytheque.wall.v1', WALL_IMG = 'aelytheque.wallimg.v1';
+  const WP_COLORS = [
+    ['#f3ead8', 'Crème'], ['#e8d5b0', 'Sable'], ['#e9bfb5', 'Rose poudré'], ['#c7d7e8', 'Bleu glacier'], ['#cfe0cf', 'Sauge'], ['#d8cbe6', 'Lilas'],
+    ['#7a5c2e', 'Bronze', 1], ['#2f2519', 'Café', 1], ['#1d2b3c', 'Nuit marine', 1], ['#3a2a45', 'Prune', 1], ['#0f3d3a', 'Émeraude', 1], ['#14181f', 'Noir velours', 1]];
+  const WP_GRADS = [
+    ['linear-gradient(160deg,#fbe3c4,#f0a98a)', 'Pêche'], ['linear-gradient(160deg,#fdf1d3,#e6c27a)', 'Or doux'], ['linear-gradient(150deg,#d4e6f7,#b7a6e6)', 'Ciel'],
+    ['linear-gradient(150deg,#e6f4e8,#8fcfb4)', 'Menthe'], ['linear-gradient(160deg,#ffd6e0,#c9b6ff)', 'Barbe à papa'], ['linear-gradient(160deg,#f6e3ff,#9dd7ff)', 'Pastel'],
+    ['radial-gradient(120% 90% at 20% 10%,#ffe9b8,#d9a24b 60%,#7b4b17)', 'Or métal'], ['linear-gradient(160deg,#ff9a8b,#ff6a88 55%,#a64ca6)', 'Flamant', 1],
+    ['radial-gradient(100% 80% at 80% 0%,#bde0fe,#6a8dff 60%,#2b2d6e)', 'Bleu nuit', 1], ['linear-gradient(160deg,#42275a,#734b6d)', 'Prune', 1],
+    ['linear-gradient(160deg,#0f2027,#203a43 55%,#2c5364)', 'Océan profond', 1], ['linear-gradient(160deg,#232526,#414345)', 'Graphite', 1]];
+  const WP_MOTION = [
+    ['m-champagne', 'Champagne vivant', '#e8d9bd,#f0be6e'], ['m-ocean', 'Océan', '#bfe9ee,#5ad2dc'], ['m-aurore', 'Aurore', '#07122a,#6effc8', 1],
+    ['m-lave', 'Lave', '#2a0c14,#ff963c', 1], ['m-nuit', 'Nuit violette', '#0c0a24,#be6eff', 1]];
+  const WP_PHOTOS = [
+    ['dunes', 'Dunes dorées', 300], ['brume', 'Montagnes brumeuses', 360], ['couchant', 'Coucher de soleil', 260, 1], ['bokeh', 'Bokeh champagne', 330],
+    ['marbre', 'Marbre blanc & or', 400], ['etoiles', 'Ciel étoilé', 280, 1], ['aurore', 'Aurore boréale', 340, 1], ['vagues', 'Vagues', 310],
+    ['soie', 'Soie bronze', 380], ['foret', 'Forêt verte', 350], ['lavande', 'Lavande', 290], ['rose', 'Rose poudré', 330]];
+  const WP_TABS = [['color', 'Couleurs'], ['grad', 'Dégradés'], ['motion', 'Mouvement'], ['photo', 'Images'], ['own', 'Ma photo']];
+  const wpEl = $('wp'), wpBack = $('wpBack');
+  let wpTab = 'photo';
+  const wpSel = () => { try { return JSON.parse(localStorage.getItem(WALL_KEY)) || { t: 'default' }; } catch (e) { return { t: 'default' }; } };
+  function wpSet(s) {
+    window.applyWall(s);
+    try { localStorage.setItem(WALL_KEY, JSON.stringify(s)); } catch (e) {}
+    wpRender();
+  }
+  const isLight = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) > 150; };
+  function wpRender() {
+    const cur = wpSel();
+    $('wpChips').innerHTML = WP_TABS.map(([k, n]) => `<button type="button" class="chip${k === wpTab ? ' on' : ''}" data-k="${k}" role="tab" aria-selected="${k === wpTab}">${n}</button>`).join('');
+    const on = (t, css) => cur.t === t && cur.css === css ? ' on' : '';
+    let h = '';
+    if (wpTab === 'color') {
+      h = '<div class="wpgrid">' + WP_COLORS.map(([c, n, d]) => `<button type="button" class="wpsw${on('color', c)}" data-t="color" data-css="${c}" data-dk="${d ? 1 : 0}" style="background:${c}" aria-label="${n}"><span class="wpn">${n}</span></button>`).join('') + '</div>' +
+        '<div class="wptool"><label>Couleur personnalisée <input type="color" id="wpPick" value="#e8d5b0" /></label></div>';
+    } else if (wpTab === 'grad') {
+      h = '<div class="wpgrid">' + WP_GRADS.map(([c, n, d]) => `<button type="button" class="wpsw${on('grad', c)}" data-t="grad" data-css="${c}" data-dk="${d ? 1 : 0}" style="background:${c}" aria-label="${n}"><span class="wpn">${n}</span></button>`).join('') + '</div>' +
+        '<div class="wptool"><label>Dégradé personnalisé <input type="color" id="wpG1" value="#fbe3c4" /> <input type="color" id="wpG2" value="#c9b6ff" /></label></div>';
+    } else if (wpTab === 'motion') {
+      h = '<div class="wpgrid">' + WP_MOTION.map(([c, n, g, d]) => `<button type="button" class="wpsw${on('motion', c)}" data-t="motion" data-css="${c}" data-dk="${d ? 1 : 0}" style="background:linear-gradient(135deg,${g})" aria-label="${n} (animé)"><span class="wpn">✦ ${n}</span></button>`).join('') + '</div>' +
+        '<p class="wpnote">Fonds animés : les couleurs glissent doucement. Ils sont désactivés si votre ordinateur est réglé pour réduire les animations.</p>';
+    } else if (wpTab === 'photo') {
+      h = '<div class="wpmas">' + WP_PHOTOS.map(([id, n, hh, d]) => `<button type="button" class="wpsw${on('photo', 'wp/' + id + '.jpg')}" data-t="photo" data-css="wp/${id}.jpg" data-dk="${d ? 1 : 0}" aria-label="${n}"><img src="wp/${id}-t.jpg" width="420" height="${hh}" alt="" loading="lazy" /><span class="wpn">${n}</span></button>`).join('') + '</div>';
+    } else {
+      const has = !!localStorage.getItem(WALL_IMG);
+      h = '<p class="wpnote" style="margin-top:0">Utilisez votre propre image (photo, fond d’écran de votre PC ou de votre iPhone). Elle reste sur cet ordinateur et n’est envoyée nulle part.</p>' +
+        '<div class="wptool"><label class="wpfile">Choisir une image<input type="file" id="wpFile" accept="image/*" hidden /></label>' +
+        (has ? `<button type="button" class="wpsw${cur.t === 'own' ? ' on' : ''}" id="wpOwnTile" style="width:140px;background:center/cover url(${localStorage.getItem(WALL_IMG)})" aria-label="Utiliser ma photo"></button>` : '') + '</div>';
+    }
+    $('wpBody').innerHTML = h;
+  }
+  function wpOpen() {
+    if (lib.classList.contains('open')) closeLib();
+    wpRender(); wpEl.inert = false; wpEl.setAttribute('aria-hidden', 'false');
+    wpEl.classList.add('open'); wpBack.classList.add('open'); $('wpBtn').setAttribute('aria-expanded', 'true');
+    $('wpClose').focus({ preventScroll: true });
+  }
+  function wpClose() {
+    wpEl.classList.remove('open'); wpBack.classList.remove('open'); $('wpBtn').setAttribute('aria-expanded', 'false');
+    wpEl.inert = true; wpEl.setAttribute('aria-hidden', 'true'); $('wpBtn').focus({ preventScroll: true });
+  }
+  $('wpBtn').addEventListener('click', () => wpEl.classList.contains('open') ? wpClose() : wpOpen());
+  $('wpClose').addEventListener('click', wpClose);
+  wpBack.addEventListener('pointerdown', wpClose);
+  $('wpReset').addEventListener('click', () => { wpSet({ t: 'default' }); toast('Fond d’origine rétabli'); });
+  $('wpChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { wpTab = b.dataset.k; wpRender(); } });
+  $('wpBody').addEventListener('click', e => {
+    const b = e.target.closest('.wpsw'); if (!b) return;
+    if (b.id === 'wpOwnTile') return wpSet({ t: 'own', css: 'own', dk: wpSel().dk || 0 });
+    if (b.dataset.t) wpSet({ t: b.dataset.t, css: b.dataset.css, dk: b.dataset.dk === '1' });
+  });
+  $('wpBody').addEventListener('input', e => {
+    const id = e.target.id, v = e.target.value;
+    if (!/^#[0-9a-f]{6}$/i.test(v)) return;
+    if (id === 'wpPick') wpSetLive({ t: 'color', css: v, dk: !isLight(v) });
+    else if (id === 'wpG1' || id === 'wpG2') {
+      const a = $('wpG1').value, b = $('wpG2').value;
+      wpSetLive({ t: 'grad', css: `linear-gradient(160deg,${a},${b})`, dk: !(isLight(a) && isLight(b)) });
+    }
+  });
+  function wpSetLive(s) { window.applyWall(s); try { localStorage.setItem(WALL_KEY, JSON.stringify(s)); } catch (e) {} }   // sans redessiner : le sélecteur reste ouvert
+  $('wpBody').addEventListener('change', e => {
+    if (e.target.id !== 'wpFile' || !e.target.files[0]) return;
+    const f = e.target.files[0], url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      try {
+        const k = Math.min(1, 1920 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+        const s = document.createElement('canvas'); s.width = s.height = 16; s.getContext('2d').drawImage(img, 0, 0, 16, 16);
+        const px = s.getContext('2d').getImageData(0, 0, 16, 16).data; let L = 0;
+        for (let i = 0; i < px.length; i += 4) L += px[i] * .299 + px[i + 1] * .587 + px[i + 2] * .114;
+        const dk = L / 256 < 120, data = c.toDataURL('image/jpeg', .8);
+        localStorage.setItem(WALL_IMG, data);
+        wpSet({ t: 'own', css: 'own', dk });
+        toast('Votre image est appliquée ✓');
+      } catch (err) { toast('Image trop lourde pour être gardée : essayez une plus petite.'); }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); toast('Cette image ne peut pas être lue.'); };
+    img.src = url;
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && wpEl.classList.contains('open')) wpClose(); });
+
+  // ── Fenêtre « installer l'application » (une fois, puis rappel 1 jour après « Plus tard ») ──
+  const IP_KEY = 'aelytheque.installpop.v1', ipBack = $('ipBack');
+  function ipClose(mode) {
+    ipBack.hidden = true;
+    try { localStorage.setItem(IP_KEY, mode === 'never' ? 'done' : String(Date.now() + 864e5)); } catch (e) {}
+  }
+  function ipWanted() {
+    if (isStandalone() || matchMedia('(max-width: 760px)').matches) return false;
+    try { const v = localStorage.getItem(IP_KEY); if (v === 'done' || (v && Date.now() < Number(v))) return false; } catch (e) {}
+    return true;
+  }
+  $('ipGo').addEventListener('click', async () => {
+    if (!installEvt) { toast('Suivez les étapes indiquées dans la fenêtre'); return; }
+    installEvt.prompt();
+    let r = null; try { r = await installEvt.userChoice; } catch (e) {}
+    installEvt = null; installBtn.hidden = true;
+    if (r && r.outcome === 'accepted') { try { localStorage.setItem(IP_KEY, 'done'); } catch (e) {} ipBack.hidden = true; }
+  });
+  $('ipLater').addEventListener('click', () => ipClose('later'));
+  $('ipNever').addEventListener('click', () => ipClose('never'));
+  ipBack.addEventListener('pointerdown', e => { if (e.target === ipBack) ipClose('later'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !ipBack.hidden) ipClose('later'); });
+  addEventListener('appinstalled', () => { try { localStorage.setItem(IP_KEY, 'done'); } catch (e) {} ipBack.hidden = true; });
+  setTimeout(() => { if (ipWanted()) { ipBack.hidden = false; $('ipGo').focus({ preventScroll: true }); } }, 1800);
+
   // ── Démarrage ───────────────────────────────────────────────────
 
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
   buildTicks();
   setInterval(tick, 1000);
+  hands();
   try {                                            // copie locale d'abord : jamais d'écran vide
     const c = JSON.parse(localStorage.getItem(CACHE_KEY));
     if (c && c.tools) { offset = new Date(c.now).getTime() - Date.now(); tools = c.tools.map(normalize); general = Array.isArray(c.general) ? c.general : []; renderGrid(); }
