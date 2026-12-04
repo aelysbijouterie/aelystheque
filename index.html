@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#cfc6b6" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Aélysthèque" />
 <title>Aélysthèque</title>
 <meta name="description" content="Aélysthèque : tous les outils internes Aélys Bijouterie, au même endroit." />
 <meta property="og:type" content="website" />
@@ -372,6 +376,7 @@
   footer { position: fixed; left: 18px; bottom: 24px; z-index: 9; display: flex; align-items: center; gap: 10px;
     padding: 8px 14px; border-radius: 999px; white-space: nowrap; font-size: .7rem; color: var(--ink-soft); }
   footer button, footer a { display: inline-flex; color: inherit; opacity: .7; background: none; border: 0; padding: 0; cursor: pointer; transition: opacity .15s ease; }
+  footer #installBtn { align-items: center; gap: 6px; font-size: .7rem; color: var(--ink); opacity: .85; }
   footer button:hover, footer a:hover, footer button:focus-visible, footer a:focus-visible { opacity: 1; }
   footer svg { width: 14px; height: 14px; }
   @media (max-width: 760px) { footer .label { display: none; } }
@@ -455,6 +460,9 @@
 
 <footer class="glass">
   <span class="label">Aélys Bijouterie</span>
+  <button id="installBtn" type="button" hidden aria-label="Installer l’application sur cet ordinateur" title="Installer l’application">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg><span class="label">Installer l’app</span>
+  </button>
   <a href="admin.html" aria-label="Administration" title="Administration">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
   </a>
@@ -1130,6 +1138,22 @@
       v.textContent = shown ? '••••••••' : c.password; v.dataset.shown = shown ? '0' : '1'; b.textContent = shown ? 'Afficher' : 'Masquer';
     }
   });
+
+  // ── Application installable (bureau / écran d'accueil, sans barre de navigateur) ──
+  let installEvt = null;
+  const installBtn = $('installBtn');
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (!isStandalone()) installBtn.hidden = false; });
+  installBtn.addEventListener('click', async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    try { await installEvt.userChoice; } catch (e) {}
+    installEvt = null; installBtn.hidden = true;
+  });
+  addEventListener('appinstalled', () => { installBtn.hidden = true; toast('Application installée ✓'); });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
 
   // ── Démarrage ───────────────────────────────────────────────────
 
